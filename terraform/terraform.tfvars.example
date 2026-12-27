@@ -1,0 +1,16 @@
+aws_region               = "us-east-1"
+project_name             = "three-tier-ha"
+environment              = "portfolio"
+vpc_cidr                 = "10.0.0.0/16"
+app_instance_type        = "t3.micro"
+asg_min_size             = 2
+asg_desired_capacity     = 2
+asg_max_size             = 4
+db_instance_class        = "db.t3.micro"
+db_name                  = "ecommerce"
+db_username              = "appadmin"
+enable_multi_az_database = true
+
+# Keep empty unless you own an existing public hosted zone in this AWS account.
+domain_name = ""
+record_name = "www"
