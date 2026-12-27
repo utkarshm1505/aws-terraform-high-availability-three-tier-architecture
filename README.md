@@ -74,7 +74,7 @@ terraform-aws-high-availability-three-tier-architecture/
 │   ├── monitoring.tf
 │   └── outputs.tf
 │
-├── application/
+├── app/
 │   ├── app.py
 │   └── requirements.txt
 │
@@ -94,7 +94,7 @@ terraform-aws-high-availability-three-tier-architecture/
 - Git
 - AWS account with appropriate permissions
 
-Default AWS region: `us-east-1` (N. Virginia).
+**Default AWS region:** `us-east-1` (N. Virginia).
 
 ## Configuration
 
@@ -141,13 +141,66 @@ Open the `application_url` Terraform output to access the application.
 
 ## Screenshots
 
-Deployment screenshots and AWS console evidence are available in the [`screenshots/`](screenshots/) directory.
+The following screenshots document the deployment and testing of the AWS infrastructure.
 
-They document the infrastructure, networking, database, load balancing, Auto Scaling, application output and CloudWatch monitoring.
+### 1. Terraform Deployment
+
+![Terraform Deployment](screenshots/01-terraform-deployment.png)
+
+### 2. VPC Networking
+
+![VPC Networking](screenshots/02-vpc-networking.png)
+
+### 3. Subnets
+
+![Subnets](screenshots/03a-subnets.png)
+
+### 4. NAT Gateways
+
+![NAT Gateways](screenshots/03b-nat-gateways.png)
+
+### 5. Security Groups
+
+![Security Groups](screenshots/04-security-groups.png)
+
+### 6. RDS MySQL
+
+![RDS MySQL](screenshots/05-rds-mysql.png)
+
+### 7. Application Load Balancer
+
+![Application Load Balancer](screenshots/06-application-load-balancer.png)
+
+### 8. Target Group Health
+
+![Target Group Health](screenshots/07-target-group-healthy.png)
+
+### 9. EC2 Instances
+
+![EC2 Instances](screenshots/08-ec2-instances.png)
+
+### 10. Auto Scaling Group
+
+![Auto Scaling Group](screenshots/09-auto-scaling-group.png)
+
+### 11. Application Running
+
+**Instance 1**
+
+![Application Instance 1](screenshots/10a-application-instance-1.png)
+
+**Instance 2 (After Refresh)**
+
+![Application Instance 2](screenshots/10b-application-instance-2.png)
+
+### 12. CloudWatch Dashboard
+
+![CloudWatch Dashboard](screenshots/11-cloudwatch-dashboard.png)
 
 ## Cost and Security Considerations
 
 ### Cost Management
+
 - AWS resources such as NAT Gateways, Application Load Balancer, EC2 and RDS may incur charges while deployed.
 - Deploy the infrastructure only when required for testing and destroy it after completing the practical work.
 - Configure AWS Budgets and billing alerts to monitor infrastructure expenses. Budget alerts do not automatically stop running resources.
@@ -155,6 +208,7 @@ They document the infrastructure, networking, database, load balancing, Auto Sca
 - Route 53 integration is optional and requires an existing public hosted zone.
 
 ### Security Considerations
+
 - Application EC2 instances are deployed in private subnets, while the Application Load Balancer is publicly accessible.
 - Security Groups restrict communication between the load balancer, application instances and database.
 - IAM roles provide AWS permissions to EC2 instances without requiring hardcoded AWS access keys.
@@ -162,6 +216,7 @@ They document the infrastructure, networking, database, load balancing, Auto Sca
 - Terraform state, actual `.tfvars` files, credentials, private keys and other sensitive files must never be committed to GitHub.
 
 ### Production Recommendations
+
 - Use AWS Secrets Manager for secure database credential management.
 - Store Terraform state in an encrypted remote backend with state locking and restricted access.
 - Enable HTTPS using AWS Certificate Manager.
