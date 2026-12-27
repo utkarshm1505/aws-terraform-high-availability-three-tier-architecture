@@ -2,7 +2,7 @@ resource "aws_vpc" "main" {
   cidr_block           = var.vpc_cidr
   enable_dns_support   = true
   enable_dns_hostnames = true
-  tags = { Name = "${local.common_name}-vpc" }
+  tags                 = { Name = "${local.common_name}-vpc" }
 }
 resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
@@ -14,7 +14,7 @@ resource "aws_subnet" "public" {
   cidr_block              = each.value.cidr
   availability_zone       = each.value.az
   map_public_ip_on_launch = false
-  tags = { Name = "${local.common_name}-${each.key}", Tier = "public" }
+  tags                    = { Name = "${local.common_name}-${each.key}", Tier = "public" }
 }
 resource "aws_subnet" "app" {
   for_each                = local.app_subnets
@@ -22,7 +22,7 @@ resource "aws_subnet" "app" {
   cidr_block              = each.value.cidr
   availability_zone       = each.value.az
   map_public_ip_on_launch = false
-  tags = { Name = "${local.common_name}-${each.key}", Tier = "application" }
+  tags                    = { Name = "${local.common_name}-${each.key}", Tier = "application" }
 }
 resource "aws_subnet" "database" {
   for_each                = local.database_subnets
@@ -30,7 +30,7 @@ resource "aws_subnet" "database" {
   cidr_block              = each.value.cidr
   availability_zone       = each.value.az
   map_public_ip_on_launch = false
-  tags = { Name = "${local.common_name}-${each.key}", Tier = "database" }
+  tags                    = { Name = "${local.common_name}-${each.key}", Tier = "database" }
 }
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.main.id

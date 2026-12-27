@@ -1,7 +1,7 @@
 resource "aws_launch_template" "app" {
-  name_prefix   = "${local.common_name}-app-"
-  image_id      = data.aws_ami.amazon_linux.id
-  instance_type = var.app_instance_type
+  name_prefix            = "${local.common_name}-app-"
+  image_id               = data.aws_ami.amazon_linux.id
+  instance_type          = var.app_instance_type
   vpc_security_group_ids = [aws_security_group.app.id]
   iam_instance_profile {
     name = aws_iam_instance_profile.app.name

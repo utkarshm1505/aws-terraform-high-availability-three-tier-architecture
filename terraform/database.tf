@@ -28,5 +28,5 @@ resource "aws_db_instance" "mysql" {
   apply_immediately          = true
   deletion_protection        = false
   skip_final_snapshot        = true
-  tags = { Name = "${local.common_name}-mysql" }
+  tags                       = { Name = "${local.common_name}-mysql" }
 }

@@ -1,7 +1,9 @@
+
 #!/bin/bash
 set -euxo pipefail
 
 dnf install -y python3
+
 mkdir -p /opt/ecommerce
 mkdir -p /etc/ecommerce
 
@@ -14,8 +16,10 @@ ${requirements_source}
 REQUIREMENTS
 
 python3 -m venv /opt/ecommerce/venv
+
 /opt/ecommerce/venv/bin/pip install --upgrade pip
 /opt/ecommerce/venv/bin/pip install --no-cache-dir -r /opt/ecommerce/requirements.txt
+/opt/ecommerce/venv/bin/pip install --no-cache-dir cryptography
 
 cat > /etc/ecommerce/ecommerce.env <<'ENVVARS'
 DB_HOST=${db_host}
