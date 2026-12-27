@@ -24,7 +24,9 @@ Internet → Application Load Balancer → EC2 Auto Scaling Group → Amazon RDS
 
 ## Architecture Diagram
 
-See the `architecture/` directory for the architecture documentation.
+The following diagram illustrates the three-tier AWS infrastructure deployed across two Availability Zones.
+
+![Highly Available Three-Tier AWS Architecture](architecture/aws-three-tier-architecture.png)
 
 ## Project Results
 
@@ -232,8 +234,6 @@ terraform destroy
 ```
 
 Confirm with `yes` when prompted.
-
-Verify that no project resources remain in AWS. An existing Route 53 hosted zone is not created or deleted by this project.
 
 ## Future Improvements
 
