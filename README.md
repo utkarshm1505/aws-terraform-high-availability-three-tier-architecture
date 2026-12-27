@@ -147,15 +147,26 @@ They document the infrastructure, networking, database, load balancing, Auto Sca
 
 ## Cost and Security Considerations
 
-- This is a learning and portfolio project, not a production-ready banking or e-commerce architecture.
-- NAT Gateways, ALB, EC2 and RDS can incur significant AWS charges.
-- Deploy only when required and destroy the infrastructure after testing.
-- A budget alert does not automatically stop AWS resources.
-- Multi-AZ RDS can be enabled through the `enable_multi_az_database` variable; disabling it reduces cost but removes database Multi-AZ availability.
+### Cost Management
+- AWS resources such as NAT Gateways, Application Load Balancer, EC2 and RDS may incur charges while deployed.
+- Deploy the infrastructure only when required for testing and destroy it after completing the practical work.
+- Configure AWS Budgets and billing alerts to monitor infrastructure expenses. Budget alerts do not automatically stop running resources.
+- RDS Multi-AZ can be enabled using the `enable_multi_az_database` variable. Disabling it reduces costs but removes database Multi-AZ deployment.
 - Route 53 integration is optional and requires an existing public hosted zone.
-- Demo database credentials are passed through EC2 user data and Terraform state.
-- Production deployments should use AWS Secrets Manager and encrypted remote Terraform state with locking.
-- Never commit Terraform state, real `.tfvars` files, credentials or private keys.
+
+### Security Considerations
+- Application EC2 instances are deployed in private subnets, while the Application Load Balancer is publicly accessible.
+- Security Groups restrict communication between the load balancer, application instances and database.
+- IAM roles provide AWS permissions to EC2 instances without requiring hardcoded AWS access keys.
+- Database credentials used in this demonstration are passed through EC2 user data and stored in Terraform state. This approach is intended only for a learning environment.
+- Terraform state, actual `.tfvars` files, credentials, private keys and other sensitive files must never be committed to GitHub.
+
+### Production Recommendations
+- Use AWS Secrets Manager for secure database credential management.
+- Store Terraform state in an encrypted remote backend with state locking and restricted access.
+- Enable HTTPS using AWS Certificate Manager.
+- Configure database backups, Multi-AZ deployment and disaster recovery procedures.
+- Implement centralized logging, monitoring, alerting and automated CI/CD pipelines.
 
 ## Cleanup
 
